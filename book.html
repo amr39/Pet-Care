@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Veterinary Appointment - PetCare</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .selectable-item {
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      background: #fff;
+    }
+    .selectable-item:hover {
+      border-color: var(--primary-500);
+      background: var(--primary-50);
+    }
+    .selectable-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-50);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .slot-pill {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      background: #fff;
+    }
+    .slot-pill:hover:not(.disabled) {
+      border-color: var(--primary);
+      background: var(--primary-50);
+      color: var(--primary);
+    }
+    .slot-pill.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .slot-pill.disabled {
+      background: var(--slate-100);
+      color: var(--slate-400);
+      cursor: not-allowed;
+      border-color: var(--slate-200);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>PetCare</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu"></ul>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <main class="container" style="padding: 2.5rem 1.5rem; flex: 1;">
+    <div style="max-width: 840px; margin: 0 auto;">
+      
+      <div style="margin-bottom: 2rem;">
+        <span class="badge badge-confirmed" style="margin-bottom: 0.5rem;">Guaranteed Booking</span>
+        <h1 style="font-size: 2.25rem; margin-bottom: 0.35rem;">Schedule a Veterinary Consultation</h1>
+        <p style="color: var(--slate-600);">Real-time doctor availability with instant appointment reservation</p>
+      </div>
+
+      <form id="booking-form">
+        
+        <!-- Step 1: Select Pet -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <h3 style="font-size: 1.25rem;">Choose Companion Pet</h3>
+          </div>
+          <div id="booking-pets-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem;">
+            <div>Loading pets...</div>
+          </div>
+        </div>
+
+        <!-- Step 2: Select Veterinary Service -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <h3 style="font-size: 1.25rem;">Select Clinical Service</h3>
+          </div>
+          <div id="booking-services-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem;">
+            <div>Loading services...</div>
+          </div>
+        </div>
+
+        <!-- Step 3: Select Veterinarian -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">3</div>
+            <h3 style="font-size: 1.25rem;">Select Attending Veterinarian</h3>
+          </div>
+          <div id="booking-vets-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;">
+            <div>Loading doctors...</div>
+          </div>
+        </div>
+
+        <!-- Step 4: Pick Date & Time Slot -->
+        <div class="step-card">
+          <div class="step-header">
+            <div class="step-num">4</div>
+            <h3 style="font-size: 1.25rem;">Select Consultation Date & Time</h3>
+          </div>
+          
+          <div class="form-group" style="max-width: 320px;">
+            <label class="form-label" for="booking-date">Appointment Date</label>
+            <input type="date" id="booking-date" class="form-control" required>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <label class="form-label">Available Slots</label>
+            <div id="booking-slots-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.6rem; padding: 1rem; border: 1px solid var(--slate-200); border-radius: var(--radius-md); min-height: 80px; align-items: center;">
+              <div style="color: var(--slate-500); grid-column: 1 / -1; text-align: center;">Please select a date and veterinarian to view available openings.</div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 1.5rem;">
+            <label class="form-label" for="booking-notes">Reason for Visit / Pet Symptoms (Optional)</label>
+            <textarea id="booking-notes" class="form-control" placeholder="E.g. Routine vaccination, scratching ears frequently, minor limp on left paw..."></textarea>
+          </div>
+        </div>
+
+        <!-- Summary & Submit Bar -->
+        <div class="card" style="background: linear-gradient(135deg, var(--slate-900), #1e293b); color: #fff; padding: 1.75rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="color: var(--slate-400); font-size: 0.85rem; text-transform: uppercase; font-weight: 700;">Consultation Summary</div>
+              <div id="summary-text" style="font-size: 1.1rem; font-weight: 700; color: #fff; margin-top: 0.2rem;">Select your pet, service, doctor & slot above</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1.5rem;">
+              <div style="text-align: right;">
+                <div style="font-size: 0.8rem; color: var(--slate-400);">Estimated Total</div>
+                <div id="summary-price" style="font-size: 1.6rem; font-weight: 800; color: #38bdf8;">$0.00</div>
+              </div>
+              <button type="submit" id="btn-submit-booking" class="btn btn-primary btn-lg" disabled>
+                Reserve Appointment →
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <div>&copy; 2026 PetCare Health Systems Inc. All rights reserved.</div>
+      <div>Real-time Appointment Booking</div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/book.js"></script>
+</body>
+</html>

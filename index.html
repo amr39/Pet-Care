@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetCare - Modern Veterinary Health & Appointment Platform</title>
+  <meta name="description" content="PetCare connects loving pet parents with world-class certified veterinarians. Manage pet medical history, book instant appointments, and pay online.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>PetCare</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu">
+        <!-- Rendered dynamically by auth.js -->
+      </ul>
+      <div class="nav-actions" id="nav-actions">
+        <!-- Rendered dynamically by auth.js -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="badge badge-confirmed" style="margin-bottom: 1rem;">
+          <span class="badge-dot"></span> Certified Hospital & Clinic Network
+        </div>
+        <h1 class="hero-title">World-Class Healthcare For The <span>Pets You Love</span>.</h1>
+        <p class="hero-subtitle">
+          Effortlessly manage your pets' health profiles, explore veterinary specialties, reserve real-time appointments, and access digital medical records anytime.
+        </p>
+        <div class="hero-buttons">
+          <a href="/book.html" class="btn btn-primary btn-lg">Book an Appointment →</a>
+          <a href="/services.html" class="btn btn-secondary btn-lg">Browse Services</a>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=800&q=80" alt="Veterinarian examining smiling golden retriever" class="hero-image">
+        <div class="hero-floating-card">
+          <div style="font-size: 2rem;">🩺</div>
+          <div>
+            <div style="font-weight: 700; font-size: 0.95rem; color: var(--slate-900);">Dr. Emily Smith, DVM</div>
+            <div style="font-size: 0.8rem; color: var(--slate-500);">Available for Consultations Today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Benefits Grid -->
+  <section style="padding: 4.5rem 0; background-color: #fff; border-bottom: 1px solid var(--slate-200);">
+    <div class="container">
+      <div style="text-align: center; max-width: 650px; margin: 0 auto 3rem;">
+        <h2 style="font-size: 2.25rem; margin-bottom: 0.75rem;">Everything Your Pet Needs, Unified in One Place</h2>
+        <p style="color: var(--slate-600);">Designed with love for companion animals, pet owners, and certified clinical specialists.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+        <div class="card" style="padding: 2rem;">
+          <div style="font-size: 2.2rem; margin-bottom: 1rem;">📅</div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Live Real-Time Booking</h3>
+          <p style="color: var(--slate-600); font-size: 0.925rem;">Select your pet, choose your specialist, and lock in guaranteed time slots with zero overlap.</p>
+        </div>
+        <div class="card" style="padding: 2rem;">
+          <div style="font-size: 2.2rem; margin-bottom: 1rem;">📋</div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Digital Clinical History</h3>
+          <p style="color: var(--slate-600); font-size: 0.925rem;">Always have your pet's official diagnoses, exam notes, and prescriptions at your fingertips.</p>
+        </div>
+        <div class="card" style="padding: 2rem;">
+          <div style="font-size: 2.2rem; margin-bottom: 1rem;">💉</div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Vaccine Booster Tracking</h3>
+          <p style="color: var(--slate-600); font-size: 0.925rem;">Never miss an essential core rabies or distemper vaccination with automated due date tracking.</p>
+        </div>
+        <div class="card" style="padding: 2rem;">
+          <div style="font-size: 2.2rem; margin-bottom: 1rem;">💳</div>
+          <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Secure Online Checkout</h3>
+          <p style="color: var(--slate-600); font-size: 0.925rem;">Protected payments with authoritative verification and transparent price snapshots.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Services Preview -->
+  <section style="padding: 4.5rem 0; background-color: var(--slate-50);">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem;">
+        <div>
+          <span class="badge badge-confirmed" style="margin-bottom: 0.5rem;">Clinical Offerings</span>
+          <h2 style="font-size: 2.25rem;">Featured Veterinary Services</h2>
+        </div>
+        <a href="/services.html" class="btn btn-outline-primary">View All Services →</a>
+      </div>
+
+      <div id="services-preview-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+        <!-- Loaded via JavaScript -->
+        <div class="card" style="text-align: center; padding: 3rem;">Loading clinical services...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Veterinarians Spotlight -->
+  <section style="padding: 4.5rem 0; background-color: #fff; border-top: 1px solid var(--slate-200);">
+    <div class="container">
+      <div style="text-align: center; max-width: 600px; margin: 0 auto 3rem;">
+        <span class="badge badge-role-vet" style="margin-bottom: 0.5rem;">Medical Faculty</span>
+        <h2 style="font-size: 2.25rem; margin-bottom: 0.75rem;">Meet Our Board-Certified Veterinarians</h2>
+        <p style="color: var(--slate-600);">Compassionate specialists dedicated to your pet's lifelong wellness.</p>
+      </div>
+
+      <div id="vets-preview-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+        <!-- Loaded via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials & Trust -->
+  <section style="padding: 4.5rem 0; background-color: var(--slate-900); color: #fff;">
+    <div class="container">
+      <div style="text-align: center; max-width: 650px; margin: 0 auto 3.5rem;">
+        <h2 style="color: #fff; font-size: 2.25rem; margin-bottom: 0.75rem;">Loved by Pet Parents Everywhere</h2>
+        <p style="color: var(--slate-400);">Here is what our community of pet guardians have to say about PetCare.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div style="background: var(--slate-800); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--slate-700);">
+          <div style="color: #f59e0b; margin-bottom: 1rem; font-size: 1.2rem;">★★★★★</div>
+          <p style="color: var(--slate-300); font-style: italic; margin-bottom: 1.5rem;">"Booking an appointment for Max took less than a minute. Dr. Smith reviewed his past records instantly, and having the vaccination dates saved on my phone gives me so much peace of mind!"</p>
+          <div style="font-weight: 700; color: #fff;">John Doe</div>
+          <div style="font-size: 0.825rem; color: var(--slate-400);">Guardian of Max (Golden Retriever)</div>
+        </div>
+        <div style="background: var(--slate-800); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--slate-700);">
+          <div style="color: #f59e0b; margin-bottom: 1rem; font-size: 1.2rem;">★★★★★</div>
+          <p style="color: var(--slate-300); font-style: italic; margin-bottom: 1.5rem;">"The online payment and booking wizard worked seamlessly. No crowded waiting rooms or surprise charges at checkout. Best veterinary experience we've ever had."</p>
+          <div style="font-weight: 700; color: #fff;">Sarah Jenkins</div>
+          <div style="font-size: 0.825rem; color: var(--slate-400);">Guardian of Luna (French Bulldog)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="color: #fff;">
+            <div class="logo-badge">🐾</div>
+            <span>PetCare</span>
+          </div>
+          <p>Complete veterinary health, scheduling, and diagnostic management system connecting pet families with certified medical practitioners.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="/services.html">Services Catalog</a></li>
+            <li><a href="/veterinarians.html">Our Veterinarians</a></li>
+            <li><a href="/book.html">Book Appointment</a></li>
+            <li><a href="/dashboard.html">Member Dashboard</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Accounts</h4>
+          <ul class="footer-links">
+            <li><a href="/login.html">Sign In</a></li>
+            <li><a href="/register.html">Register as Owner</a></li>
+            <li><a href="/admin.html">Staff & Admin Access</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Clinic Hours</h4>
+          <p style="color: var(--slate-400); font-size: 0.875rem; line-height: 1.7;">
+            Monday – Friday: 08:30 – 18:00<br>
+            Saturday: 09:00 – 14:00<br>
+            Emergency Care: 24/7 on call
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 PetCare Health Systems Inc. All rights reserved.</div>
+        <div>Built for University Computer Science Demonstration</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

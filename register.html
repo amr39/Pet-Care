@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Pet Owner Account - PetCare</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body style="background: radial-gradient(circle at top right, rgba(13, 148, 136, 0.08), transparent 60%), #f8fafc;">
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>PetCare</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu"></ul>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <div class="container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem;">
+    <div style="width: 100%; max-width: 520px;">
+      
+      <div class="card" style="box-shadow: var(--shadow-xl); border: 1px solid var(--slate-200); padding: 2.25rem;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div class="logo-badge" style="margin: 0 auto 1rem; width: 48px; height: 48px; font-size: 1.5rem;">🐾</div>
+          <h1 style="font-size: 1.75rem; margin-bottom: 0.35rem;">Join the PetCare Family</h1>
+          <p style="color: var(--slate-500); font-size: 0.9rem;">Register as a pet guardian to book visits & manage medical records</p>
+        </div>
+
+        <form id="register-form">
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full Name *</label>
+            <input type="text" id="fullName" class="form-control" placeholder="Jane Miller" required autofocus>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address *</label>
+            <input type="email" id="email" class="form-control" placeholder="jane.miller@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password *</label>
+            <input type="password" id="password" class="form-control" placeholder="Minimum 8 characters" required minlength="6">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number</label>
+              <input type="tel" id="phone" class="form-control" placeholder="+1-555-0199">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="address">City / Address</label>
+              <input type="text" id="address" class="form-control" placeholder="Springfield, IL">
+            </div>
+          </div>
+
+          <div style="background-color: var(--primary-50); border: 1px solid var(--primary-100); border-radius: var(--radius-md); padding: 0.85rem; margin-bottom: 1.25rem; font-size: 0.825rem; color: var(--primary-700);">
+            🛡️ Public registrations are automatically enrolled with verified <strong>Pet Owner</strong> privileges. Certified veterinarians are credentialed directly by clinic administration.
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-size: 1rem;">
+            Create Account →
+          </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 1.75rem; font-size: 0.875rem; color: var(--slate-500);">
+          Already have an account? <a href="/login.html" style="font-weight: 600;">Sign In</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

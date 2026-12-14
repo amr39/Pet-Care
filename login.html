@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - PetCare Portal</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body style="background: radial-gradient(circle at top right, rgba(13, 148, 136, 0.08), transparent 60%), #f8fafc;">
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>PetCare</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu"></ul>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <div class="container" style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 3rem 1.5rem;">
+    <div style="width: 100%; max-width: 460px;">
+      
+      <div class="card" style="box-shadow: var(--shadow-xl); border: 1px solid var(--slate-200); padding: 2.25rem;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div class="logo-badge" style="margin: 0 auto 1rem; width: 48px; height: 48px; font-size: 1.5rem;">🐾</div>
+          <h1 style="font-size: 1.75rem; margin-bottom: 0.35rem;">Welcome to PetCare</h1>
+          <p style="color: var(--slate-500); font-size: 0.9rem;">Sign in to manage your pets and appointments</p>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" placeholder="name@example.com" required autofocus>
+          </div>
+
+          <div class="form-group">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+              <label class="form-label" for="password" style="margin-bottom: 0;">Password</label>
+            </div>
+            <input type="password" id="password" class="form-control" placeholder="••••••••••••" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; margin-top: 0.5rem; font-size: 1rem;">
+            Sign In →
+          </button>
+        </form>
+
+       
+
+        <div style="text-align: center; margin-top: 1.75rem; font-size: 0.875rem; color: var(--slate-500);">
+          Don't have an account yet? <a href="/register.html" style="font-weight: 600;">Register as Pet Owner</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

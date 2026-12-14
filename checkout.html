@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Checkout & Receipt - PetCare</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body style="background: radial-gradient(circle at top center, rgba(13, 148, 136, 0.08), transparent 70%), #f8fafc;">
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>PetCare</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu"></ul>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 3.5rem 1.5rem; flex: 1; display: flex; align-items: center; justify-content: center;">
+    <div style="width: 100%; max-width: 520px;">
+      
+      <div class="card" style="padding: 2.5rem; text-align: center; box-shadow: var(--shadow-xl);">
+        
+        <!-- Verification Animation & Result -->
+        <div id="checkout-spinner" style="margin: 1.5rem 0;">
+          <div style="font-size: 3rem; animation: pulse 1.5s infinite;">💳</div>
+          <h2 style="font-size: 1.5rem; margin-top: 1rem; margin-bottom: 0.35rem;">Verifying Transaction...</h2>
+          <p style="color: var(--slate-500); font-size: 0.9rem;">Connecting to payment gateway to authoritatively verify clearance.</p>
+        </div>
+
+        <div id="checkout-result" style="display: none;">
+          <!-- Loaded via JS -->
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <div>&copy; 2026 PetCare Health Systems Inc. All rights reserved.</div>
+      <div>Authoritative Gateway Verification</div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

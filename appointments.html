@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointments & Schedule - PetCare</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>PetCare</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu"></ul>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <main class="container" style="padding: 2.5rem 1.5rem; flex: 1;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 2rem; margin-bottom: 0.35rem;">Appointments & Visits</h1>
+        <p style="color: var(--slate-500);">Review consultations, payment records, and status updates</p>
+      </div>
+      <a href="/book.html" class="btn btn-primary">+ Book New Consultation</a>
+    </div>
+
+    <!-- Status Filters -->
+    <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; overflow-x: auto; padding-bottom: 0.5rem;">
+      <button class="btn btn-secondary btn-sm filter-btn active" data-status="ALL">All Visits</button>
+      <button class="btn btn-secondary btn-sm filter-btn" data-status="PENDING">Pending (Unpaid)</button>
+      <button class="btn btn-secondary btn-sm filter-btn" data-status="CONFIRMED">Confirmed</button>
+      <button class="btn btn-secondary btn-sm filter-btn" data-status="COMPLETED">Completed</button>
+      <button class="btn btn-secondary btn-sm filter-btn" data-status="CANCELLED">Cancelled</button>
+    </div>
+
+    <!-- Appointments Table Card -->
+    <div class="card" style="padding: 0; overflow: hidden;">
+      <div class="table-responsive">
+        <table class="table" id="appointments-table">
+          <thead>
+            <tr>
+              <th>Reference #</th>
+              <th>Patient Pet</th>
+              <th>Service</th>
+              <th>Veterinarian</th>
+              <th>Date & Time</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="appointments-tbody">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 3rem;">Loading appointments...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Appointment Details & History Modal -->
+  <div class="modal-overlay" id="appt-details-modal">
+    <div class="modal-dialog" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-appt-ref">Appointment Details</h3>
+        <button class="modal-close" data-close-modal="appt-details-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.5rem; background: var(--slate-50); padding: 1.25rem; border-radius: var(--radius-md); border: 1px solid var(--slate-200);">
+          <div>
+            <div style="font-size: 0.8rem; color: var(--slate-400); text-transform: uppercase; font-weight: 700;">Patient</div>
+            <div id="detail-pet" style="font-weight: 700; font-size: 1.05rem; color: var(--slate-900);">-</div>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--slate-400); text-transform: uppercase; font-weight: 700;">Veterinarian</div>
+            <div id="detail-vet" style="font-weight: 700; font-size: 1.05rem; color: var(--slate-900);">-</div>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--slate-400); text-transform: uppercase; font-weight: 700;">Service & Duration</div>
+            <div id="detail-service" style="font-weight: 600;">-</div>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--slate-400); text-transform: uppercase; font-weight: 700;">Scheduled Time</div>
+            <div id="detail-time" style="font-weight: 600;">-</div>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--slate-400); text-transform: uppercase; font-weight: 700;">Status</div>
+            <div id="detail-status" style="margin-top: 0.2rem;">-</div>
+          </div>
+          <div>
+            <div style="font-size: 0.8rem; color: var(--slate-400); text-transform: uppercase; font-weight: 700;">Snapshot Price</div>
+            <div id="detail-price" style="font-weight: 800; font-size: 1.15rem; color: var(--primary);">-</div>
+          </div>
+        </div>
+
+        <!-- Status History Audit -->
+        <div style="margin-bottom: 1.5rem;">
+          <h4 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--slate-900);">📜 Status Audit Trail</h4>
+          <div id="detail-history-list" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <!-- Loaded via JS -->
+          </div>
+        </div>
+
+        <!-- Payment Info -->
+        <div>
+          <h4 style="font-size: 1rem; margin-bottom: 0.75rem; color: var(--slate-900);">💳 Payment Clearance</h4>
+          <div id="detail-payment-info">
+            <!-- Loaded via JS -->
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="appt-details-modal">Close</button>
+        <span id="modal-action-slot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <div>&copy; 2026 PetCare Health Systems Inc. All rights reserved.</div>
+      <div>Appointment Workflow Center</div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/appointments.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - PetCare Portal</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>PetCare</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu"></ul>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <!-- Dashboard Main Container -->
+  <main class="container" style="padding: 2.5rem 1.5rem; flex: 1;">
+    
+    <!-- Welcome Header -->
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.35rem;">
+          <h1 id="welcome-title" style="font-size: 2rem;">Dashboard</h1>
+          <span id="role-pill" class="badge">ROLE</span>
+        </div>
+        <p id="welcome-subtitle" style="color: var(--slate-500);">Your clinical care overview & appointments center</p>
+      </div>
+
+      <div id="quick-actions" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <!-- Populated dynamically based on role -->
+      </div>
+    </div>
+
+    <!-- Alert Banner (e.g. Pending Payments for Owner) -->
+    <div id="dashboard-alert-banner" style="display: none; margin-bottom: 2rem;"></div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid" id="stats-grid">
+      <!-- Populated dynamically -->
+      <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <div class="stat-info">
+          <div class="stat-value">...</div>
+          <div class="stat-label">Loading analytics</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Main Sections -->
+    <div id="dashboard-content" style="display: flex; flex-direction: column; gap: 2.5rem;">
+      <!-- Populated dynamically based on role -->
+    </div>
+
+  </main>
+
+  <!-- Add Medical Record Modal (For Vets) -->
+  <div class="modal-overlay" id="add-record-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Create Clinical Medical Record</h3>
+        <button class="modal-close" data-close-modal="add-record-modal">&times;</button>
+      </div>
+      <form id="add-record-form">
+        <div class="modal-body">
+          <input type="hidden" id="record-pet-id">
+          <input type="hidden" id="record-appt-id">
+
+          <div class="form-group">
+            <label class="form-label" for="record-exam-date">Examination Date *</label>
+            <input type="date" id="record-exam-date" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="record-diagnosis">Clinical Diagnosis *</label>
+            <textarea id="record-diagnosis" class="form-control" placeholder="E.g. Canine Otitis Externa..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="record-treatment">Prescribed Treatment & Medications *</label>
+            <textarea id="record-treatment" class="form-control" placeholder="E.g. Ear cleansing and topical antibiotic drops 2x daily..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="record-notes">Doctor Notes (Optional)</label>
+            <textarea id="record-notes" class="form-control" placeholder="Progress notes or next follow-up recommendations..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="add-record-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Medical Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <div>&copy; 2026 PetCare Health Systems Inc. All rights reserved.</div>
+      <div>Unified Role Dashboard</div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

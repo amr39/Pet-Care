@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veterinary Services Catalog - PetCare</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>PetCare</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu"></ul>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section style="background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(2, 132, 199, 0.05)); padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--slate-200);">
+    <div class="container">
+      <div style="max-width: 650px;">
+        <span class="badge badge-confirmed" style="margin-bottom: 0.5rem;">Comprehensive Care</span>
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Veterinary Services & Procedures</h1>
+        <p style="color: var(--slate-600); font-size: 1.05rem;">
+          From routine wellness assessments to advanced orthopedic surgery, explore our transparently priced clinical treatments.
+        </p>
+      </div>
+
+      <div style="margin-top: 2rem; max-width: 480px;">
+        <input type="text" id="service-search" class="form-control" placeholder="🔍 Search services by name or treatment..." style="padding: 0.8rem 1.1rem; font-size: 1rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Grid -->
+  <main class="container" style="padding: 3rem 1.5rem; flex: 1;">
+    <div id="services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem;">
+      <div class="card" style="text-align: center; padding: 3rem;">Loading clinical services catalog...</div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <div>&copy; 2026 PetCare Health Systems Inc. All rights reserved.</div>
+      <div>Complete Veterinary Platform</div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/services.js"></script>
+</body>
+</html>

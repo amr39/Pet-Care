@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veterinarians Directory - PetCare</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">
+        <div class="logo-badge">🐾</div>
+        <span>PetCare</span>
+      </a>
+      <ul class="nav-menu" id="nav-menu"></ul>
+      <div class="nav-actions" id="nav-actions"></div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section style="background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(2, 132, 199, 0.05)); padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--slate-200);">
+    <div class="container">
+      <div style="max-width: 650px;">
+        <span class="badge badge-role-vet" style="margin-bottom: 0.5rem;">Clinical Faculty</span>
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Certified Veterinary Doctors</h1>
+        <p style="color: var(--slate-600); font-size: 1.05rem;">
+          Meet our experienced team of veterinarians specializing in companion internal medicine, surgical procedures, and wellness care.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vets List -->
+  <main class="container" style="padding: 3rem 1.5rem; flex: 1;">
+    <div id="vets-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 2rem;">
+      <div class="card" style="text-align: center; padding: 3rem;">Loading veterinarian directory...</div>
+    </div>
+  </main>
+
+  <!-- Availability Inspection Modal -->
+  <div class="modal-overlay" id="availability-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="avail-modal-title">Check Doctor's Availability</h3>
+        <button class="modal-close" data-close-modal="availability-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="avail-date-picker">Select Date to Inspect Slots</label>
+          <input type="date" id="avail-date-picker" class="form-control">
+        </div>
+
+        <div id="avail-slots-container" style="margin-top: 1.5rem;">
+          <div style="text-align: center; color: var(--slate-500); padding: 1.5rem;">Select a date to calculate real-time available appointment slots.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="availability-modal">Close</button>
+        <a id="btn-proceed-book" href="/book.html" class="btn btn-primary">Book This Doctor →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-bottom">
+      <div>&copy; 2026 PetCare Health Systems Inc. All rights reserved.</div>
+      <div>Complete Veterinary Platform</div>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/veterinarians.js"></script>
+</body>
+</html>
